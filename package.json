@@ -1,0 +1,44 @@
+{
+  "name": "toolnest-kit",
+  "version": "1.0.0",
+  "description": "A lightweight, dependency-free TypeScript utility toolkit for Node.js and Next.js.",
+  "license": "MIT",
+  "author": "Selim Stone",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./array": { "types": "./dist/array.d.ts", "import": "./dist/array.js" },
+    "./async": { "types": "./dist/async.d.ts", "import": "./dist/async.js" },
+    "./date": { "types": "./dist/date.d.ts", "import": "./dist/date.js" },
+    "./number": { "types": "./dist/number.d.ts", "import": "./dist/number.js" },
+    "./object": { "types": "./dist/object.d.ts", "import": "./dist/object.js" },
+    "./string": { "types": "./dist/string.d.ts", "import": "./dist/string.js" },
+    "./validation": { "types": "./dist/validation.d.ts", "import": "./dist/validation.js" },
+    "./url": { "types": "./dist/url.d.ts", "import": "./dist/url.js" },
+    "./uuid": { "types": "./dist/uuid.d.ts", "import": "./dist/uuid.js" },
+    "./result": { "types": "./dist/result.d.ts", "import": "./dist/result.js" },
+    "./package.json": "./package.json"
+  },
+  "bin": { "toolnest-kit": "./dist/cli.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "engines": { "node": ">=20" },
+  "sideEffects": false,
+  "keywords": ["toolnest", "toolkit", "typescript", "nodejs", "nextjs", "utilities", "validation", "async"],
+  "repository": { "type": "git", "url": "git+https://github.com/selimstone/toolnest-kit.git" },
+  "homepage": "https://github.com/selimstone/toolnest-kit#readme",
+  "bugs": { "url": "https://github.com/selimstone/toolnest-kit/issues" },
+  "publishConfig": { "access": "public" },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
