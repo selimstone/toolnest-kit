@@ -1,104 +1,80 @@
 # ToolNest Kit
 
-**A lightweight, dependency-free TypeScript utility toolkit for Node.js and Next.js.**
+A small, TypeScript-first utility toolkit for Node.js and Next.js projects.
 
-ToolNest Kit brings common application helpers into one small, strictly typed package. It includes utilities for arrays, async control flow, dates, numbers, objects, strings, validation, URLs, and safe result handling — plus an optional CLI and a container image for quick use.
+ToolNest Kit collects reusable helpers for arrays, async control flow, dates, numbers, objects, strings, validation, URLs, UUIDs, and typed result handling. It is framework-agnostic, has no runtime dependencies, and ships ESM JavaScript with TypeScript declarations.
 
 [![CI](https://github.com/selimstone/toolnest-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/selimstone/toolnest-kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 
-## Highlights
+## Features
 
-- **Zero runtime dependencies** — no external packages are required by the library.
-- **TypeScript-first** — strict types and generated declaration files.
-- **Node.js and Next.js friendly** — framework-agnostic helpers with no Node-only imports in the library entry point.
-- **Tree-shakeable ESM** — import only the functions you use.
-- **Useful building blocks** — string, object, array, date, number, URL, validation, async, UUID, and Result helpers.
-- **Optional CLI** — `toolnest-kit` commands for common developer tasks.
-- **Container-ready** — Dockerfile and GitHub Actions workflow publish `ghcr.io/selimstone/toolnest-kit`.
-
-## Requirements
-
-- Node.js 20 or newer
-- npm, pnpm, yarn, or bun
+- Zero runtime dependencies.
+- ESM-first package with generated TypeScript declarations.
+- Strictly typed utility functions.
+- Node.js 20+ support.
+- Root and subpath exports for tree-shaking.
+- Small command-line interface for common tasks.
+- Container image published to GitHub Container Registry.
+- MIT licensed.
 
 ## Installation
 
-Install from npm:
-
-```bash
+~~~bash
 npm install toolnest-kit
-```
-
-Or use another package manager:
-
-```bash
-pnpm add toolnest-kit
-yarn add toolnest-kit
-bun add toolnest-kit
-```
-
-> The source repository is the canonical implementation. Publish a release to npm before expecting the install command to resolve to a stable public release.
+~~~
 
 ## Quick start
 
-```ts
-import {
-  chunk,
-  formatBytes,
-  isEmail,
-  retry,
-  slugify,
-} from "toolnest-kit";
+~~~ts
+import { chunk, formatBytes, isEmail, retry, slugify } from "toolnest-kit";
 
 const name = slugify("ToolNest Kit — Developer Utilities");
-// "toolnest-kit-developer-utilities"
-
 const pages = chunk([1, 2, 3, 4, 5], 2);
-// [[1, 2], [3, 4], [5]]
-
 const size = formatBytes(1536);
-// "1.5 KB"
-
-if (isEmail("hello@example.com")) {
-  console.log("Valid email address");
-}
+const valid = isEmail("hello@example.com");
 
 const data = await retry(
   async () => {
     const response = await fetch("https://example.com/api/status");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) throw new Error("Request failed: " + response.status);
     return response.json();
   },
   { attempts: 3, delayMs: 250 },
 );
-```
+~~~
 
-## Next.js example
+## Next.js
 
-ToolNest Kit has no dependency on Next.js internals. Import its pure helpers from Server Components, Route Handlers, Server Actions, or Client Components as appropriate.
+ToolNest Kit does not depend on Next.js internals. Use its pure helpers in Server Components, Route Handlers, Server Actions, or Client Components. The package does not access environment variables, cookies, databases, or application state automatically. Keep secrets on the server and do not pass them to Client Components.
 
-```tsx
-import { slugify, truncate } from "toolnest-kit";
+## Modules
 
-export function ProjectHeading({ title }: { title: string }) {
-  return (
-    <section>
-      <h1>{title}</h1>
-      <p>{truncate(slugify(title), 48)}</p>
-    </section>
-  );
-}
-```
+| Module | Purpose |
+| --- | --- |
+| array | Chunk, deduplicate, compact, and group arrays |
+| async | Abort-aware delay, retry, and timeout helpers |
+| date | Date formatting, relative time, and date arithmetic |
+| number | Clamp, round, format numbers, and format byte sizes |
+| object | Plain-object checks, pick, omit, safe path lookup, and deep merge |
+| string | Slugify, case conversion, truncation, and HTML-to-text extraction |
+| validation | Email, URL, UUID, type, and empty-value checks |
+| url | URL construction and external URL checks |
+| uuid | Cryptographically secure UUID generation |
+| result | Discriminated Result values for explicit success/error handling |
 
-Do not expose secrets by passing private server-side data to Client Components. The library does not read environment variables or access application state automatically.
+Import from the package root or use a subpath:
+
+~~~ts
+import { chunk } from "toolnest-kit/array";
+import { retry } from "toolnest-kit/async";
+~~~
+
+See [docs/API.md](docs/API.md) for the API reference.
 
 ## CLI
 
-The package also installs a small executable named `toolnest-kit`.
-
-```bash
+~~~bash
 npx toolnest-kit --help
 npx toolnest-kit --version
 npx toolnest-kit doctor
@@ -106,96 +82,73 @@ npx toolnest-kit slugify "Hello ToolNest Kit"
 npx toolnest-kit bytes 1048576
 npx toolnest-kit uuid
 npx toolnest-kit env-check DATABASE_URL NEXT_PUBLIC_APP_URL
-```
+~~~
 
-`env-check` reports whether named variables are set; it never prints their values.
+The env-check command prints only whether each requested variable is set. It never prints variable values.
 
 ## Container image
 
-The repository includes a Dockerfile and a GitHub Actions workflow that builds and publishes the CLI image to GitHub Container Registry.
-
-```bash
+~~~bash
 docker pull ghcr.io/selimstone/toolnest-kit:latest
 docker run --rm ghcr.io/selimstone/toolnest-kit:latest help
 docker run --rm ghcr.io/selimstone/toolnest-kit:latest slugify "Ship better tools"
-```
+~~~
 
-The image is published automatically after a successful push to `main` or a version-tag push (for example, `v0.1.0`). The first image will exist after the first successful **Publish container image** workflow run. The package visibility on GitHub may need to be set to Public in the package settings.
+A successful push to main or a version tag triggers the image workflow. The first image is available after the first successful workflow run. If the package is private, change its visibility in GitHub Packages settings.
 
-Run the same CLI locally with Docker Compose:
+To build locally:
 
-```bash
+~~~bash
+docker compose build
 docker compose run --rm toolnest-kit help
-docker compose run --rm toolnest-kit slugify "Hello from Docker"
-```
+~~~
 
-## Available modules
+## Requirements
 
-| Module | What it provides |
-| --- | --- |
-| `array` | Chunking, uniqueness, grouping, compaction, and partitioning |
-| `async` | Abort-aware sleep, retries, and promise timeouts |
-| `date` | Date formatting, relative time, day boundaries, and date arithmetic |
-| `number` | Clamping, rounding, number formatting, and byte formatting |
-| `object` | Safe object checks, pick/omit, path lookup, and deep merge |
-| `string` | Slugification, case conversion, truncation, and HTML text helpers |
-| `validation` | Common type, email, URL, UUID, and emptiness checks |
-| `url` | URL construction and external URL checks |
-| `uuid` | Secure UUID generation using the platform crypto API |
-| `result` | A small discriminated `Result<T, E>` type and helpers |
-
-See [docs/API.md](docs/API.md) for the API reference and [examples/](examples/) for runnable examples.
+- Node.js 20 or newer
+- npm 10 or newer
+- Docker (optional, only for the container image)
 
 ## Development
 
-Clone the repository and install development dependencies:
-
-```bash
+~~~bash
 git clone https://github.com/selimstone/toolnest-kit.git
 cd toolnest-kit
 npm install
-```
-
-Run the checks:
-
-```bash
 npm run typecheck
 npm test
-npm run build
 npm pack --dry-run
-```
+~~~
 
-Build output is written to `dist/`. It is generated and should not be committed.
+TypeScript source lives in src/. Build output is generated in dist/; it is included in the npm package but should not be committed to this repository.
 
 ## Project structure
 
-```text
+~~~text
 toolnest-kit/
-├── .github/workflows/    # CI and GHCR publishing
-├── cli/                  # Optional command-line interface
-├── docs/                 # API reference
-├── examples/             # Node.js and Next.js examples
-├── src/                  # TypeScript library source
-├── tests/                # Node's built-in test runner
-├── Dockerfile
-├── compose.yaml
+├── .github/workflows/       CI, npm release, and GHCR publishing
+├── docs/                    API documentation
+├── src/                     TypeScript source
+├── tests/                   Node.js test suite
+├── Dockerfile               CLI container image
+├── compose.yaml             Local container workflow
 ├── package.json
 └── tsconfig.json
-```
+~~~
 
-## Security
+## Security notes
 
-- UUID generation uses the platform's cryptographic random API; it fails rather than silently falling back to `Math.random()`.
-- `env-check` prints variable names and set/missing status only, never values.
-- Object merge and path helpers reject prototype-related keys.
-- `stripHtml` is a text extraction helper, **not** an HTML sanitizer. Do not use it as an XSS security boundary.
-- Do not commit credentials, access tokens, private keys, or local `.env` files.
+- UUID generation uses the platform cryptographic API and does not fall back to Math.random().
+- Environment checks never print secret values.
+- Object path and merge helpers reject prototype-pollution keys.
+- stripHtml is a text-extraction helper, not an HTML sanitizer or an XSS security boundary.
+- Never commit credentials, tokens, private keys, or local environment files.
 
-Report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
+Please report vulnerabilities privately using [SECURITY.md](SECURITY.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before making a change.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
