@@ -70,7 +70,7 @@ import { chunk } from "toolnest-kit/array";
 import { retry } from "toolnest-kit/async";
 ~~~
 
-See [docs/API.md](docs/API.md) for the API reference.
+See [docs/API.md](docs/API.md) for the API reference and [docs/RELEASING.md](docs/RELEASING.md) for release setup.
 
 ## CLI
 
