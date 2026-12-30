@@ -94,7 +94,7 @@ docker run --rm ghcr.io/selimstone/toolnest-kit:latest help
 docker run --rm ghcr.io/selimstone/toolnest-kit:latest slugify "Ship better tools"
 ~~~
 
-A successful push to main or a version tag triggers the image workflow. The first image is available after the first successful workflow run. If the package is private, change its visibility in GitHub Packages settings.
+A successful push to main or a version tag triggers the image workflow. The first image is available after the first successful workflow run. In the container package settings, open Manage Actions access and grant the selimstone/toolnest-kit repository Write access. The workflow already requests packages:write; the package-level access grant is also required.
 
 To build locally:
 
