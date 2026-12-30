@@ -1,0 +1,10 @@
+services:
+  toolnest-kit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/selimstone/toolnest-kit:local
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    command: ["help"]
