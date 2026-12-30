@@ -18,7 +18,7 @@ The npm publishing workflow uses GitHub's OIDC identity. It does not need a long
 
 The container workflow publishes ghcr.io/selimstone/toolnest-kit after pushes to main and version tags. Its GitHub Actions token needs packages:write permission. The first successful publish creates the package if it does not already exist.
 
-If the image package was created separately, confirm that its repository association and visibility are correct in GitHub Packages.
+If the image package was created separately, open the package page in GitHub Packages, choose Package settings, then Manage Actions access. Add selimstone/toolnest-kit and grant Write access. Linking the repository and granting Actions access are separate settings. The workflow already declares packages:write, but GHCR rejects pushes until the package explicitly allows this repository. Set package visibility to Public if you want unauthenticated users to pull the image.
 
 ## Creating a release
 
