@@ -7,6 +7,16 @@ ToolNest Kit collects reusable helpers for arrays, async control flow, dates, nu
 [![CI](https://github.com/selimstone/toolnest-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/selimstone/toolnest-kit/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+## Architecture
+
+<p align="center">
+  <img src="docs/architecture.svg" alt="ToolNest Kit architecture diagram" width="100%" />
+</p>
+
+[View the architecture diagram](docs/architecture.svg).
+
+The package exposes pure TypeScript utility modules through its ESM entrypoints; the CLI reuses these helpers, with tests and docs maintained separately.
+
 ## Features
 
 - Zero runtime dependencies.
